@@ -16,14 +16,6 @@ theme:
 
 nav:
   - Home: index.md
-  - Memory Management:
-      - Overview: memory-management/index.md
-      - Page Allocator: memory-management/page-allocator.md
-      - Reclaim: memory-management/reclaim.md
-  - Storage:
-      - Overview: storage/index.md
-  - Boot:
-      - Overview: boot/index.md
 
 markdown_extensions:
   - admonition
