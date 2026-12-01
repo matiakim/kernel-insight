@@ -1,0 +1,1810 @@
+{
+ "generator": "scripts/make_arch_svg.py",
+ "kernel": "7.3.6",
+ "groups": {
+  "A": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+  "B": "B. 페이지 폴트",
+  "C": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+  "D": "D. 이름 공간·열기·exec",
+  "E": "E. 커널 메모리 할당·부팅 초기화"
+ },
+ "edges": [
+  {
+   "num": 1,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "FS-07",
+   "dst": "FS-01",
+   "src_title": "파일 I/O 경로: read/write·Direct I/O·splice",
+   "dst_title": "VFS 객체 모델과 연산 테이블",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "f_op->read_iter() / ->write_iter() 디스패치 (read(2)·write(2))",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "new_sync_read",
+     "file": "fs/read_write.c",
+     "line": 493,
+     "lines": [
+      493
+     ],
+     "caller_def": "fs/read_write.c:483",
+     "field": "read_iter"
+    },
+    {
+     "type": "ops",
+     "caller": "new_sync_write",
+     "file": "fs/read_write.c",
+     "line": 595,
+     "lines": [
+      595
+     ],
+     "caller_def": "fs/read_write.c:585",
+     "field": "write_iter"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_file_operations",
+     "field": "read_iter",
+     "impl": "ext4_file_read_iter",
+     "file": "fs/ext4/file.c",
+     "line": 1037,
+     "impl_def": "fs/ext4/file.c:132"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "FS-13",
+   "dst": "MM-08",
+   "src_title": "디스크 파일시스템 사례 연구: ext4와 jbd2",
+   "dst_title": "페이지 캐시와 readahead",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "generic_file_read_iter() → filemap_read() / generic_perform_write()",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "ext4_file_read_iter",
+     "file": "fs/ext4/file.c",
+     "line": 149,
+     "lines": [
+      149
+     ],
+     "caller_def": "fs/ext4/file.c:132",
+     "callee": "generic_file_read_iter",
+     "callee_def": "mm/filemap.c:2985"
+    },
+    {
+     "type": "call",
+     "caller": "generic_file_read_iter",
+     "file": "mm/filemap.c",
+     "line": 3027,
+     "lines": [
+      3027
+     ],
+     "caller_def": "mm/filemap.c:2985",
+     "callee": "filemap_read",
+     "callee_def": "mm/filemap.c:2798"
+    },
+    {
+     "type": "call",
+     "caller": "ext4_buffered_write_iter",
+     "file": "fs/ext4/file.c",
+     "line": 354,
+     "lines": [
+      354
+     ],
+     "caller_def": "fs/ext4/file.c:333",
+     "callee": "generic_perform_write",
+     "callee_def": "mm/filemap.c:4346"
+    },
+    {
+     "type": "pair",
+     "from": "FS-13",
+     "to": "MM-08",
+     "pairs": 77,
+     "sites": 99,
+     "top": [
+      "folio_unlock",
+      "filemap_write_and_wait_range",
+      "pagecache_isize_extended",
+      "truncate_inode_pages",
+      "truncate_pagecache",
+      "folio_end_writeback"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "MM-08",
+   "dst": "FS-13",
+   "src_title": "페이지 캐시와 readahead",
+   "dst_title": "디스크 파일시스템 사례 연구: ext4와 jbd2",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "a_ops->readahead() / ->read_folio() / ->write_begin() 디스패치",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "read_pages",
+     "file": "mm/readahead.c",
+     "line": 174,
+     "lines": [
+      174
+     ],
+     "caller_def": "mm/readahead.c:160",
+     "field": "readahead"
+    },
+    {
+     "type": "ops",
+     "caller": "read_pages",
+     "file": "mm/readahead.c",
+     "line": 184,
+     "lines": [
+      184
+     ],
+     "caller_def": "mm/readahead.c:160",
+     "field": "read_folio"
+    },
+    {
+     "type": "ops",
+     "caller": "generic_perform_write",
+     "file": "mm/filemap.c",
+     "line": 4374,
+     "lines": [
+      4374
+     ],
+     "caller_def": "mm/filemap.c:4346",
+     "field": "write_begin"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_aops",
+     "field": "readahead",
+     "impl": "ext4_readahead",
+     "file": "fs/ext4/inode.c",
+     "line": 3951,
+     "impl_def": "fs/ext4/readpage.c:342"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_aops",
+     "field": "read_folio",
+     "impl": "ext4_read_folio",
+     "file": "fs/ext4/inode.c",
+     "line": 3950,
+     "impl_def": "fs/ext4/readpage.c:321"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "FS-13",
+   "dst": "FS-08",
+   "src_title": "디스크 파일시스템 사례 연구: ext4와 jbd2",
+   "dst_title": "블록 매핑 계층: buffer_head·mpage·iomap·DAX",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "ext4 → buffer_head · mpage · iomap (블록 매핑·bio 생성)",
+   "evidence": [
+    {
+     "type": "pair",
+     "from": "FS-13",
+     "to": "FS-08",
+     "pairs": 148,
+     "sites": 189,
+     "top": [
+      "unlock_buffer",
+      "__brelse",
+      "bh_submit",
+      "sync_dirty_buffer",
+      "blk_finish_plug",
+      "blk_start_plug"
+     ]
+    },
+    {
+     "type": "call",
+     "caller": "ext4_dio_read_iter",
+     "file": "fs/ext4/file.c",
+     "line": 96,
+     "lines": [
+      96
+     ],
+     "caller_def": "fs/ext4/file.c:69",
+     "callee": "iomap_dio_rw",
+     "callee_def": "fs/iomap/direct-io.c:910"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "FS-08",
+   "dst": "BLOCK",
+   "src_title": "블록 매핑 계층: buffer_head·mpage·iomap·DAX",
+   "dst_title": null,
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "submit_bio() → blk_mq_submit_bio() (블록 계층으로 bio 제출)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "__submit_bio",
+     "file": "block/blk-core.c",
+     "line": 672,
+     "lines": [
+      672
+     ],
+     "caller_def": "block/blk-core.c:670",
+     "callee": "blk_mq_submit_bio",
+     "callee_def": "block/blk-mq.c:3115"
+    },
+    {
+     "type": "call",
+     "caller": "mpage_bio_submit_read",
+     "file": "fs/mpage.c",
+     "line": 73,
+     "lines": [
+      73
+     ],
+     "caller_def": "fs/mpage.c:70",
+     "callee": "submit_bio",
+     "callee_def": "block/blk-core.c:956"
+    },
+    {
+     "type": "pair",
+     "from": "FS-08",
+     "to": "BLOCK",
+     "pairs": 55,
+     "sites": 55,
+     "top": [
+      "I_BDEV",
+      "fs_bio_integrity_free",
+      "fs_bio_integrity_alloc",
+      "bio_associate_blkg",
+      "bio_integrity_map_iter",
+      "bio_integrity_trim"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "MM-08",
+   "dst": "FS-09",
+   "src_title": "페이지 캐시와 readahead",
+   "dst_title": "더티 페이지 추적·라이트백·동기화",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "balance_dirty_pages_ratelimited() (쓰기 시 더티 스로틀링)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "generic_perform_write",
+     "file": "mm/filemap.c",
+     "line": 4366,
+     "lines": [
+      4366
+     ],
+     "caller_def": "mm/filemap.c:4346",
+     "callee": "balance_dirty_pages_ratelimited",
+     "callee_def": "mm/page-writeback.c:2102"
+    },
+    {
+     "type": "pair",
+     "from": "MM-08",
+     "to": "FS-09",
+     "pairs": 25,
+     "sites": 25,
+     "top": [
+      "folio_wait_writeback",
+      "inode_to_bdi",
+      "folio_mark_dirty",
+      "folio_wait_stable",
+      "__folio_cancel_dirty",
+      "__folio_end_writeback"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "group": "A",
+   "group_title": "A. 파일 데이터 경로 (읽기·쓰기·라이트백)",
+   "src": "FS-09",
+   "dst": "FS-13",
+   "src_title": "더티 페이지 추적·라이트백·동기화",
+   "dst_title": "디스크 파일시스템 사례 연구: ext4와 jbd2",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "wb_workfn() … do_writepages() → a_ops->writepages()",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "do_writepages",
+     "file": "mm/page-writeback.c",
+     "line": 2562,
+     "lines": [
+      2562
+     ],
+     "caller_def": "mm/page-writeback.c:2551",
+     "field": "writepages"
+    },
+    {
+     "type": "ops",
+     "caller": "write_inode",
+     "file": "fs/fs-writeback.c",
+     "line": 1629,
+     "lines": [
+      1629
+     ],
+     "caller_def": "fs/fs-writeback.c:1623",
+     "field": "write_inode"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_aops",
+     "field": "writepages",
+     "impl": "ext4_writepages",
+     "file": "fs/ext4/inode.c",
+     "line": 3952,
+     "impl_def": "fs/ext4/inode.c:3016"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_sops",
+     "field": "write_inode",
+     "impl": "ext4_write_inode",
+     "file": "fs/ext4/super.c",
+     "line": 1689,
+     "impl_def": "fs/ext4/inode.c:5882"
+    },
+    {
+     "type": "def",
+     "name": "wb_workfn",
+     "file": "fs/fs-writeback.c",
+     "line": 2501
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "group": "B",
+   "group_title": "B. 페이지 폴트",
+   "src": "USER",
+   "dst": "MM-06",
+   "src_title": null,
+   "dst_title": "페이지 테이블과 페이지 폴트 처리",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "#PF: exc_page_fault() → do_user_addr_fault() → handle_mm_fault()",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "do_user_addr_fault",
+     "file": "arch/x86/mm/fault.c",
+     "line": 1343,
+     "lines": [
+      1343,
+      1394
+     ],
+     "caller_def": "arch/x86/mm/fault.c:1215",
+     "callee": "handle_mm_fault",
+     "callee_def": "mm/memory.c:6882"
+    },
+    {
+     "type": "call",
+     "caller": "handle_page_fault",
+     "file": "arch/x86/mm/fault.c",
+     "line": 1482,
+     "lines": [
+      1482
+     ],
+     "caller_def": "arch/x86/mm/fault.c:1470",
+     "callee": "do_user_addr_fault",
+     "callee_def": "arch/x86/mm/fault.c:1215"
+    },
+    {
+     "type": "call",
+     "caller": "exc_page_fault",
+     "file": "arch/x86/mm/fault.c",
+     "line": 1535,
+     "lines": [
+      1535
+     ],
+     "caller_def": "arch/x86/mm/fault.c:1492",
+     "callee": "handle_page_fault",
+     "callee_def": "arch/x86/mm/fault.c:1470"
+    }
+   ]
+  },
+  {
+   "num": 9,
+   "group": "B",
+   "group_title": "B. 페이지 폴트",
+   "src": "MM-06",
+   "dst": "MM-05",
+   "src_title": "페이지 테이블과 페이지 폴트 처리",
+   "dst_title": "프로세스 주소 공간과 VMA",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "lock_vma_under_rcu() (per-VMA 락, 실패 시 mmap_lock)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "do_user_addr_fault",
+     "file": "arch/x86/mm/fault.c",
+     "line": 1334,
+     "lines": [
+      1334
+     ],
+     "caller_def": "arch/x86/mm/fault.c:1215",
+     "callee": "lock_vma_under_rcu",
+     "callee_def": "include/linux/mmap_lock.h:524"
+    },
+    {
+     "type": "pair",
+     "from": "MM-06",
+     "to": "MM-05",
+     "pairs": 20,
+     "sites": 25,
+     "top": [
+      "can_change_pte_writable",
+      "find_vma",
+      "pfn_modify_allowed",
+      "mas_find",
+      "expand_stack",
+      "find_vma_intersection"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "group": "B",
+   "group_title": "B. 페이지 폴트",
+   "src": "MM-06",
+   "dst": "MM-08",
+   "src_title": "페이지 테이블과 페이지 폴트 처리",
+   "dst_title": "페이지 캐시와 readahead",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "vm_ops->fault() = filemap_fault(), ->map_pages() (fault-around)",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "__do_fault",
+     "file": "mm/memory.c",
+     "line": 5608,
+     "lines": [
+      5608
+     ],
+     "caller_def": "mm/memory.c:5581",
+     "field": "fault"
+    },
+    {
+     "type": "ops",
+     "caller": "do_fault_around",
+     "file": "mm/memory.c",
+     "line": 6001,
+     "lines": [
+      6001
+     ],
+     "caller_def": "mm/memory.c:5977",
+     "field": "map_pages"
+    },
+    {
+     "type": "impl",
+     "var": "generic_file_vm_ops",
+     "field": "fault",
+     "impl": "filemap_fault",
+     "file": "mm/filemap.c",
+     "line": 4033,
+     "impl_def": "mm/filemap.c:3554"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_file_vm_ops",
+     "field": "fault",
+     "impl": "filemap_fault",
+     "file": "fs/ext4/file.c",
+     "line": 875,
+     "impl_def": "mm/filemap.c:3554"
+    }
+   ]
+  },
+  {
+   "num": 11,
+   "group": "B",
+   "group_title": "B. 페이지 폴트",
+   "src": "MM-06",
+   "dst": "MM-07",
+   "src_title": "페이지 테이블과 페이지 폴트 처리",
+   "dst_title": "역매핑(rmap)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "folio_add_new_anon_rmap() (새 익명 folio의 역매핑 등록)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "wp_page_copy",
+     "file": "mm/memory.c",
+     "line": 4088,
+     "lines": [
+      4088
+     ],
+     "caller_def": "mm/memory.c:3995",
+     "callee": "folio_add_new_anon_rmap",
+     "callee_def": "mm/rmap.c:1667"
+    },
+    {
+     "type": "pair",
+     "from": "MM-06",
+     "to": "MM-07",
+     "pairs": 14,
+     "sites": 16,
+     "top": [
+      "folio_add_new_anon_rmap",
+      "folio_remove_rmap_ptes",
+      "__anon_vma_prepare",
+      "flush_tlb_batched_pending",
+      "folio_add_anon_rmap_ptes",
+      "folio_add_file_rmap_pmd"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "group": "B",
+   "group_title": "B. 페이지 폴트",
+   "src": "MM-06",
+   "dst": "MM-11",
+   "src_title": "페이지 테이블과 페이지 폴트 처리",
+   "dst_title": "대형 페이지: THP와 HugeTLB",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "do_huge_pmd_anonymous_page() / hugetlb_fault()",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "create_huge_pmd",
+     "file": "mm/memory.c",
+     "line": 6421,
+     "lines": [
+      6421
+     ],
+     "caller_def": "mm/memory.c:6417",
+     "callee": "do_huge_pmd_anonymous_page",
+     "callee_def": "mm/huge_memory.c:1562"
+    },
+    {
+     "type": "call",
+     "caller": "handle_mm_fault",
+     "file": "mm/memory.c",
+     "line": 6915,
+     "lines": [
+      6915
+     ],
+     "caller_def": "include/linux/mm.h:3297",
+     "callee": "hugetlb_fault",
+     "callee_def": "include/linux/hugetlb.h:447"
+    },
+    {
+     "type": "pair",
+     "from": "MM-06",
+     "to": "MM-11",
+     "pairs": 27,
+     "sites": 27,
+     "top": [
+      "__split_huge_pmd",
+      "hugetlb_vma_lock_read",
+      "hugetlb_vma_unlock_read",
+      "__split_huge_pud",
+      "__unmap_hugepage_range",
+      "copy_huge_pmd"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 13,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-02",
+   "dst": "MM-09",
+   "src_title": "버디 페이지 할당자",
+   "dst_title": "페이지 회수(reclaim)와 LRU",
+   "style": "async",
+   "style_ko": "비동기 깨우기",
+   "both": false,
+   "legend": "wakeup_kswapd() (워터마크 미달 → kswapd() 깨움)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "wake_all_kswapds",
+     "file": "mm/page_alloc.c",
+     "line": 4525,
+     "lines": [
+      4525
+     ],
+     "caller_def": "mm/page_alloc.c:4506",
+     "callee": "wakeup_kswapd",
+     "callee_def": "mm/vmscan.c:7583"
+    },
+    {
+     "type": "call",
+     "caller": "rmqueue",
+     "file": "mm/page_alloc.c",
+     "line": 3449,
+     "lines": [
+      3449
+     ],
+     "caller_def": "mm/page_alloc.c:3428",
+     "callee": "wakeup_kswapd",
+     "callee_def": "mm/vmscan.c:7583"
+    },
+    {
+     "type": "def",
+     "name": "kswapd",
+     "file": "mm/vmscan.c",
+     "line": 7502
+    }
+   ]
+  },
+  {
+   "num": 14,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-02",
+   "dst": "MM-09",
+   "src_title": "버디 페이지 할당자",
+   "dst_title": "페이지 회수(reclaim)와 LRU",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "try_to_free_pages() (할당 슬로우패스의 직접 회수)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "__perform_reclaim",
+     "file": "mm/page_alloc.c",
+     "line": 4459,
+     "lines": [
+      4459
+     ],
+     "caller_def": "mm/page_alloc.c:4445",
+     "callee": "try_to_free_pages",
+     "callee_def": "mm/vmscan.c:6779"
+    },
+    {
+     "type": "pair",
+     "from": "MM-02",
+     "to": "MM-09",
+     "pairs": 10,
+     "sites": 10,
+     "top": [
+      "wakeup_kswapd",
+      "kswapd_clear_hopeless",
+      "kswapd_test_hopeless",
+      "lru_add_drain_cpu",
+      "lru_cache_disable",
+      "node_reclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 15,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-09",
+   "dst": "MM-07",
+   "src_title": "페이지 회수(reclaim)와 LRU",
+   "dst_title": "역매핑(rmap)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "folio_referenced() / try_to_unmap()",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "folio_check_references",
+     "file": "mm/vmscan.c",
+     "line": 873,
+     "lines": [
+      873
+     ],
+     "caller_def": "mm/vmscan.c:867",
+     "callee": "folio_referenced",
+     "callee_def": "include/linux/rmap.h:979"
+    },
+    {
+     "type": "call",
+     "caller": "shrink_folio_list",
+     "file": "mm/vmscan.c",
+     "line": 1346,
+     "lines": [
+      1346
+     ],
+     "caller_def": "mm/vmscan.c:1057",
+     "callee": "try_to_unmap",
+     "callee_def": "include/linux/rmap.h:986"
+    },
+    {
+     "type": "pair",
+     "from": "MM-09",
+     "to": "MM-07",
+     "pairs": 5,
+     "sites": 6,
+     "top": [
+      "folio_referenced",
+      "try_to_unmap",
+      "try_to_unmap_flush",
+      "try_to_unmap_flush_dirty"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 16,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-09",
+   "dst": "MM-10",
+   "src_title": "페이지 회수(reclaim)와 LRU",
+   "dst_title": "스왑과 압축 스왑(zswap)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "folio_alloc_swap() / swap_writeout() (익명 folio 스왑 아웃)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "shrink_folio_list",
+     "file": "mm/vmscan.c",
+     "line": 1279,
+     "lines": [
+      1279,
+      1295
+     ],
+     "caller_def": "mm/vmscan.c:1057",
+     "callee": "folio_alloc_swap",
+     "callee_def": "mm/swap.h:367"
+    },
+    {
+     "type": "call",
+     "caller": "pageout",
+     "file": "mm/vmscan.c",
+     "line": 660,
+     "lines": [
+      660
+     ],
+     "caller_def": "mm/vmscan.c:621",
+     "callee": "swap_writeout",
+     "callee_def": "mm/page_io.c:204"
+    },
+    {
+     "type": "pair",
+     "from": "MM-09",
+     "to": "MM-10",
+     "pairs": 5,
+     "sites": 6,
+     "top": [
+      "__swap_cache_del_folio",
+      "folio_alloc_swap",
+      "folio_free_swap",
+      "swap_write_submit",
+      "swap_writeout"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 17,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-09",
+   "dst": "MM-08",
+   "src_title": "페이지 회수(reclaim)와 LRU",
+   "dst_title": "페이지 캐시와 readahead",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "__filemap_remove_folio() (클린 파일 folio를 캐시에서 제거)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "__remove_mapping",
+     "file": "mm/vmscan.c",
+     "line": 762,
+     "lines": [
+      762
+     ],
+     "caller_def": "mm/vmscan.c:682",
+     "callee": "__filemap_remove_folio",
+     "callee_def": "mm/filemap.c:221"
+    },
+    {
+     "type": "pair",
+     "from": "MM-09",
+     "to": "MM-08",
+     "pairs": 14,
+     "sites": 19,
+     "top": [
+      "folio_unlock",
+      "xa_load",
+      "filemap_release_folio",
+      "xas_store",
+      "__filemap_remove_folio",
+      "xa_delete_node"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 18,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-09",
+   "dst": "FS-09",
+   "src_title": "페이지 회수(reclaim)와 LRU",
+   "dst_title": "더티 페이지 추적·라이트백·동기화",
+   "style": "async",
+   "style_ko": "비동기 깨우기",
+   "both": false,
+   "legend": "wakeup_flusher_threads() (더티 folio 적체 시 flusher 깨움)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "handle_reclaim_writeback",
+     "file": "mm/vmscan.c",
+     "line": 1956,
+     "lines": [
+      1956
+     ],
+     "caller_def": "mm/vmscan.c:1940",
+     "callee": "wakeup_flusher_threads",
+     "callee_def": "fs/fs-writeback.c:2602"
+    },
+    {
+     "type": "pair",
+     "from": "MM-09",
+     "to": "FS-09",
+     "pairs": 5,
+     "sites": 5,
+     "top": [
+      "folio_mark_dirty",
+      "folio_clear_dirty_for_io",
+      "folio_wait_writeback",
+      "wakeup_flusher_threads"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 19,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-09",
+   "dst": "FS-02",
+   "src_title": "페이지 회수(reclaim)와 LRU",
+   "dst_title": "파일시스템 등록과 마운트",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "shrinker ->scan_objects() = super_cache_scan() → dcache·icache 축소",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "do_shrink_slab",
+     "file": "mm/shrinker.c",
+     "line": 445,
+     "lines": [
+      445
+     ],
+     "caller_def": "mm/shrinker.c:378",
+     "field": "scan_objects"
+    },
+    {
+     "type": "assign",
+     "file": "fs/super.c",
+     "line": 388,
+     "text": "s->s_shrink->scan_objects = super_cache_scan;"
+    },
+    {
+     "type": "call",
+     "caller": "super_cache_scan",
+     "file": "fs/super.c",
+     "line": 225,
+     "lines": [
+      225
+     ],
+     "caller_def": "fs/super.c:181",
+     "callee": "prune_dcache_sb",
+     "callee_def": "fs/dcache.c:1380"
+    },
+    {
+     "type": "call",
+     "caller": "super_cache_scan",
+     "file": "fs/super.c",
+     "line": 227,
+     "lines": [
+      227
+     ],
+     "caller_def": "fs/super.c:181",
+     "callee": "prune_icache_sb",
+     "callee_def": "fs/inode.c:1014"
+    }
+   ]
+  },
+  {
+   "num": 20,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-14",
+   "dst": "MM-09",
+   "src_title": "메모리 cgroup과 OOM 킬러",
+   "dst_title": "페이지 회수(reclaim)와 LRU",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": true,
+   "legend": "try_to_free_mem_cgroup_pages() ↔ mem_cgroup_iter() (memcg 회수)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "try_charge_memcg",
+     "file": "mm/memcontrol.c",
+     "line": 2734,
+     "lines": [
+      2734
+     ],
+     "caller_def": "mm/memcontrol.c:2660",
+     "callee": "try_to_free_mem_cgroup_pages",
+     "callee_def": "mm/vmscan.c:6865"
+    },
+    {
+     "type": "call",
+     "caller": "shrink_node_memcgs",
+     "file": "mm/vmscan.c",
+     "line": 6191,
+     "lines": [
+      6191,
+      6246
+     ],
+     "caller_def": "mm/vmscan.c:6170",
+     "callee": "mem_cgroup_iter",
+     "callee_def": "include/linux/memcontrol.h:1286"
+    },
+    {
+     "type": "pair",
+     "from": "MM-14",
+     "to": "MM-09",
+     "pairs": 26,
+     "sites": 26,
+     "top": [
+      "try_to_free_mem_cgroup_pages",
+      "free_shrinker_info",
+      "alloc_shrinker_info",
+      "lru_add_drain_all",
+      "lru_gen_exit_memcg",
+      "lru_gen_init_memcg"
+     ]
+    },
+    {
+     "type": "pair",
+     "from": "MM-09",
+     "to": "MM-14",
+     "pairs": 71,
+     "sites": 112,
+     "top": [
+      "mem_cgroup_iter",
+      "mod_lruvec_state",
+      "count_memcg_events",
+      "lruvec_page_state",
+      "mem_cgroup_iter_break",
+      "get_mem_cgroup_from_folio"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 21,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-02",
+   "dst": "MM-14",
+   "src_title": "버디 페이지 할당자",
+   "dst_title": "메모리 cgroup과 OOM 킬러",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "out_of_memory() (OOM 킬러 → oom_reaper())",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "__alloc_pages_may_oom",
+     "file": "mm/page_alloc.c",
+     "line": 4128,
+     "lines": [
+      4128
+     ],
+     "caller_def": "mm/page_alloc.c:4058",
+     "callee": "out_of_memory",
+     "callee_def": "mm/oom_kill.c:1103"
+    },
+    {
+     "type": "pair",
+     "from": "MM-02",
+     "to": "MM-14",
+     "pairs": 5,
+     "sites": 5,
+     "top": [
+      "__memcg_kmem_charge_page",
+      "__memcg_kmem_uncharge_page",
+      "mem_cgroup_show_protected_memory",
+      "out_of_memory",
+      "split_page_memcg"
+     ]
+    },
+    {
+     "type": "def",
+     "name": "oom_reaper",
+     "file": "mm/oom_kill.c",
+     "line": 634
+    }
+   ]
+  },
+  {
+   "num": 22,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-02",
+   "dst": "MM-12",
+   "src_title": "버디 페이지 할당자",
+   "dst_title": "컴팩션·마이그레이션·핫플러그·메모리 오류 처리",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "try_to_compact_pages() (직접 컴팩션; 백그라운드는 kcompactd())",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "__alloc_pages_direct_compact",
+     "file": "mm/page_alloc.c",
+     "line": 4191,
+     "lines": [
+      4191
+     ],
+     "caller_def": "mm/page_alloc.c:4159",
+     "callee": "try_to_compact_pages",
+     "callee_def": "mm/compaction.c:2834"
+    },
+    {
+     "type": "pair",
+     "from": "MM-02",
+     "to": "MM-12",
+     "pairs": 14,
+     "sites": 14,
+     "top": [
+      "pfn_to_online_page",
+      "ClearPageHWPoisonTakenOff",
+      "SetPageHWPoisonTakenOff",
+      "compaction_defer_reset",
+      "compaction_zonelist_suitable",
+      "isolate_freepages_range"
+     ]
+    },
+    {
+     "type": "def",
+     "name": "kcompactd",
+     "file": "mm/compaction.c",
+     "line": 3194
+    }
+   ]
+  },
+  {
+   "num": 23,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-12",
+   "dst": "MM-07",
+   "src_title": "컴팩션·마이그레이션·핫플러그·메모리 오류 처리",
+   "dst_title": "역매핑(rmap)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "try_to_migrate() (마이그레이션 전 매핑 해제)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "migrate_folio_unmap",
+     "file": "mm/migrate.c",
+     "line": 1337,
+     "lines": [
+      1337
+     ],
+     "caller_def": "mm/migrate.c:1213",
+     "callee": "try_to_migrate",
+     "callee_def": "mm/rmap.c:2800"
+    },
+    {
+     "type": "pair",
+     "from": "MM-12",
+     "to": "MM-07",
+     "pairs": 17,
+     "sites": 18,
+     "top": [
+      "try_to_migrate",
+      "folio_add_new_anon_rmap",
+      "folio_get_anon_vma",
+      "folio_lock_anon_vma_read",
+      "folio_mkclean",
+      "hugetlb_add_anon_rmap"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 24,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-10",
+   "dst": "BLOCK",
+   "src_title": "스왑과 압축 스왑(zswap)",
+   "dst_title": null,
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "swap_bdev_submit_write() → submit_bio() (스왑 I/O)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "swap_bdev_submit_write",
+     "file": "mm/page_io.c",
+     "line": 605,
+     "lines": [
+      605
+     ],
+     "caller_def": "mm/page_io.c:590",
+     "callee": "submit_bio",
+     "callee_def": "block/blk-core.c:956"
+    },
+    {
+     "type": "call",
+     "caller": "swap_bdev_submit_read",
+     "file": "mm/page_io.c",
+     "line": 631,
+     "lines": [
+      631
+     ],
+     "caller_def": "mm/page_io.c:610",
+     "callee": "submit_bio",
+     "callee_def": "block/blk-core.c:956"
+    },
+    {
+     "type": "call",
+     "caller": "swap_writeout",
+     "file": "mm/page_io.c",
+     "line": 249,
+     "lines": [
+      249
+     ],
+     "caller_def": "mm/page_io.c:204",
+     "callee": "__swap_writepage",
+     "callee_def": "mm/page_io.c:370"
+    }
+   ]
+  },
+  {
+   "num": 25,
+   "group": "C",
+   "group_title": "C. 메모리 압박: 회수·스왑·컴팩션·OOM",
+   "src": "MM-13",
+   "dst": "MM-12",
+   "src_title": "NUMA 메모리 정책·메모리 티어링·DAMON",
+   "dst_title": "컴팩션·마이그레이션·핫플러그·메모리 오류 처리",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "migrate_pages() (mbind(2)·NUMA 정책·티어 이동)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "do_mbind",
+     "file": "mm/mempolicy.c",
+     "line": 1616,
+     "lines": [
+      1616
+     ],
+     "caller_def": "mm/mempolicy.c:1488",
+     "callee": "migrate_pages",
+     "callee_def": "include/linux/migrate.h:79"
+    },
+    {
+     "type": "pair",
+     "from": "MM-13",
+     "to": "MM-12",
+     "pairs": 6,
+     "sites": 6,
+     "top": [
+      "pfn_to_online_page",
+      "putback_movable_pages",
+      "get_online_mems",
+      "put_online_mems"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 26,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-06",
+   "dst": "FS-03",
+   "src_title": "파일 객체와 파일 디스크립터",
+   "dst_title": "경로 탐색(path lookup)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "open(2): do_sys_openat2() → do_file_open() → path_openat()",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "do_sys_openat2",
+     "file": "fs/open.c",
+     "line": 1418,
+     "lines": [
+      1418
+     ],
+     "caller_def": "fs/open.c:1409",
+     "callee": "do_file_open",
+     "callee_def": "fs/namei.c:5024"
+    },
+    {
+     "type": "call",
+     "caller": "do_file_open",
+     "file": "fs/namei.c",
+     "line": 5034,
+     "lines": [
+      5034,
+      5036,
+      5038
+     ],
+     "caller_def": "fs/namei.c:5024",
+     "callee": "path_openat",
+     "callee_def": "fs/namei.c:4985"
+    },
+    {
+     "type": "pair",
+     "from": "FS-06",
+     "to": "FS-03",
+     "pairs": 31,
+     "sites": 31,
+     "top": [
+      "path_put",
+      "filename_lookup",
+      "path_get",
+      "do_file_open",
+      "inode_permission",
+      "set_fs_pwd"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 27,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-03",
+   "dst": "FS-04",
+   "src_title": "경로 탐색(path lookup)",
+   "dst_title": "디렉터리 엔트리 캐시(dcache)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "__d_lookup_rcu() / d_alloc_parallel()",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "lookup_fast",
+     "file": "fs/namei.c",
+     "line": 1860,
+     "lines": [
+      1860
+     ],
+     "caller_def": "fs/namei.c:1849",
+     "callee": "__d_lookup_rcu",
+     "callee_def": "fs/dcache.c:2488"
+    },
+    {
+     "type": "call",
+     "caller": "__lookup_slow",
+     "file": "fs/namei.c",
+     "line": 1910,
+     "lines": [
+      1910
+     ],
+     "caller_def": "fs/namei.c:1899",
+     "callee": "d_alloc_parallel",
+     "callee_def": "fs/dcache.c:2779"
+    },
+    {
+     "type": "pair",
+     "from": "FS-03",
+     "to": "FS-04",
+     "pairs": 55,
+     "sites": 71,
+     "top": [
+      "dput",
+      "d_invalidate",
+      "d_lookup",
+      "dget_parent",
+      "d_alloc",
+      "d_alloc_parallel"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 28,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-04",
+   "dst": "FS-05",
+   "src_title": "디렉터리 엔트리 캐시(dcache)",
+   "dst_title": "inode 캐시와 파일 속성(attr·stat·xattr·ACL)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "iput() (dentry가 inode 참조를 반납)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "dentry_unlink_inode",
+     "file": "fs/dcache.c",
+     "line": 491,
+     "lines": [
+      491
+     ],
+     "caller_def": "fs/dcache.c:468",
+     "callee": "iput",
+     "callee_def": "fs/inode.c:2037"
+    },
+    {
+     "type": "pair",
+     "from": "FS-04",
+     "to": "FS-05",
+     "pairs": 8,
+     "sites": 10,
+     "top": [
+      "iput",
+      "inode_init",
+      "inode_init_early",
+      "lockdep_annotate_inode_mutex_key"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 29,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-03",
+   "dst": "FS-01",
+   "src_title": "경로 탐색(path lookup)",
+   "dst_title": "VFS 객체 모델과 연산 테이블",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "i_op->lookup() / ->atomic_open() / ->create() 디스패치",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "__lookup_slow",
+     "file": "fs/namei.c",
+     "line": 1925,
+     "lines": [
+      1925
+     ],
+     "caller_def": "fs/namei.c:1899",
+     "field": "lookup"
+    },
+    {
+     "type": "ops",
+     "caller": "atomic_open",
+     "file": "fs/namei.c",
+     "line": 4373,
+     "lines": [
+      4373
+     ],
+     "caller_def": "fs/namei.c:4363",
+     "field": "atomic_open"
+    },
+    {
+     "type": "ops",
+     "caller": "vfs_create",
+     "file": "fs/namei.c",
+     "line": 4203,
+     "lines": [
+      4203
+     ],
+     "caller_def": "fs/namei.c:4183",
+     "field": "create"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_dir_inode_operations",
+     "field": "lookup",
+     "impl": "ext4_lookup",
+     "file": "fs/ext4/namei.c",
+     "line": 4227,
+     "impl_def": "fs/ext4/namei.c:1762"
+    }
+   ]
+  },
+  {
+   "num": 30,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-02",
+   "dst": "FS-01",
+   "src_title": "파일시스템 등록과 마운트",
+   "dst_title": "VFS 객체 모델과 연산 테이블",
+   "style": "ops",
+   "style_ko": "ops 디스패치",
+   "both": false,
+   "legend": "->get_tree() 디스패치 (마운트: vfs_get_tree())",
+   "evidence": [
+    {
+     "type": "ops",
+     "caller": "vfs_get_tree",
+     "file": "fs/super.c",
+     "line": 1881,
+     "lines": [
+      1881
+     ],
+     "caller_def": "fs/super.c:1870",
+     "field": "get_tree"
+    },
+    {
+     "type": "impl",
+     "var": "ext4_context_ops",
+     "field": "get_tree",
+     "impl": "ext4_get_tree",
+     "file": "fs/ext4/super.c",
+     "line": 127,
+     "impl_def": "fs/ext4/super.c:5903"
+    }
+   ]
+  },
+  {
+   "num": 31,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-15",
+   "dst": "MM-05",
+   "src_title": "프로그램 실행(exec)과 바이너리 포맷",
+   "dst_title": "프로세스 주소 공간과 VMA",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "create_init_stack_vma() (execve(2): 새 mm의 스택 VMA)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "bprm_mm_init",
+     "file": "fs/exec.c",
+     "line": 279,
+     "lines": [
+      279
+     ],
+     "caller_def": "fs/exec.c:258",
+     "callee": "create_init_stack_vma",
+     "callee_def": "mm/vma_exec.c:112"
+    },
+    {
+     "type": "pair",
+     "from": "FS-15",
+     "to": "MM-05",
+     "pairs": 11,
+     "sites": 14,
+     "top": [
+      "vm_munmap",
+      "create_init_stack_vma",
+      "expand_stack_locked",
+      "find_extend_vma_locked",
+      "mmap_read_lock_maybe_expand",
+      "mprotect_fixup"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 32,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-15",
+   "dst": "FS-07",
+   "src_title": "프로그램 실행(exec)과 바이너리 포맷",
+   "dst_title": "파일 I/O 경로: read/write·Direct I/O·splice",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "kernel_read() (실행 파일 헤더 읽기)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "prepare_binprm",
+     "file": "fs/exec.c",
+     "line": 1721,
+     "lines": [
+      1721
+     ],
+     "caller_def": "fs/exec.c:1716",
+     "callee": "kernel_read",
+     "callee_def": "fs/read_write.c:543"
+    },
+    {
+     "type": "pair",
+     "from": "FS-15",
+     "to": "FS-07",
+     "pairs": 13,
+     "sites": 15,
+     "top": [
+      "kernel_read",
+      "__kernel_read",
+      "__kernel_write",
+      "__kernel_write_iter",
+      "iov_iter_bvec",
+      "vfs_llseek"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 33,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-11",
+   "dst": "FS-06",
+   "src_title": "파이프·이벤트 파일과 I/O 다중화(poll·epoll·aio)",
+   "dst_title": "파일 객체와 파일 디스크립터",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "fd_install() (pipe2(2) 등이 새 fd 설치)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "do_pipe2",
+     "file": "fs/pipe.c",
+     "line": 1129,
+     "lines": [
+      1129,
+      1130
+     ],
+     "caller_def": "fs/pipe.c:1115",
+     "callee": "fd_install",
+     "callee_def": "fs/file.c:679"
+    },
+    {
+     "type": "pair",
+     "from": "FS-11",
+     "to": "FS-06",
+     "pairs": 29,
+     "sites": 40,
+     "top": [
+      "fput",
+      "anon_inode_getfile_fmode",
+      "kill_fasync",
+      "alloc_file_pseudo",
+      "fd_install",
+      "fget"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 34,
+   "group": "D",
+   "group_title": "D. 이름 공간·열기·exec",
+   "src": "FS-07",
+   "dst": "FS-10",
+   "src_title": "파일 I/O 경로: read/write·Direct I/O·splice",
+   "dst_title": "파일 잠금과 변경 알림(fsnotify)",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "fsnotify_access() (읽기 이벤트 알림)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "vfs_read",
+     "file": "fs/read_write.c",
+     "line": 577,
+     "lines": [
+      577
+     ],
+     "caller_def": "fs/read_write.c:554",
+     "callee": "fsnotify_access",
+     "callee_def": "include/linux/fsnotify.h:427"
+    }
+   ]
+  },
+  {
+   "num": 35,
+   "group": "E",
+   "group_title": "E. 커널 메모리 할당·부팅 초기화",
+   "src": "MM-03",
+   "dst": "MM-02",
+   "src_title": "슬랩 할당자(SLUB)와 kmalloc",
+   "dst_title": "버디 페이지 할당자",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "__alloc_frozen_pages_noprof() / free_frozen_pages() (슬랩·대형 kmalloc 페이지)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "___kmalloc_large_node",
+     "file": "mm/slub.c",
+     "line": 5355,
+     "lines": [
+      5355
+     ],
+     "caller_def": "mm/slub.c:5341",
+     "callee": "__alloc_frozen_pages_noprof",
+     "callee_def": "mm/page_alloc.c:5426"
+    },
+    {
+     "type": "call",
+     "caller": "__free_slab",
+     "file": "mm/slub.c",
+     "line": 3527,
+     "lines": [
+      3527
+     ],
+     "caller_def": "mm/slub.c:3516",
+     "callee": "free_frozen_pages",
+     "callee_def": "mm/page_alloc.c:3010"
+    },
+    {
+     "type": "pair",
+     "from": "MM-03",
+     "to": "MM-02",
+     "pairs": 7,
+     "sites": 8,
+     "top": [
+      "free_frozen_pages",
+      "gfp_pfmemalloc_allowed",
+      "__alloc_frozen_pages_noprof",
+      "free_frozen_pages_nolock",
+      "free_pages"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 36,
+   "group": "E",
+   "group_title": "E. 커널 메모리 할당·부팅 초기화",
+   "src": "MM-04",
+   "dst": "MM-02",
+   "src_title": "vmalloc·percpu와 기타 커널 메모리 할당자",
+   "dst_title": "버디 페이지 할당자",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "alloc_pages_node_noprof() (vmalloc 영역의 실제 페이지)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "vm_area_alloc_pages",
+     "file": "mm/vmalloc.c",
+     "line": 3691,
+     "lines": [
+      3691,
+      3766
+     ],
+     "caller_def": "mm/vmalloc.c:3667",
+     "callee": "alloc_pages_node_noprof",
+     "callee_def": "mm/page_alloc.c:5521"
+    },
+    {
+     "type": "pair",
+     "from": "MM-04",
+     "to": "MM-02",
+     "pairs": 8,
+     "sites": 13,
+     "top": [
+      "__free_pages",
+      "warn_alloc",
+      "alloc_pages_node_noprof",
+      "free_pages_bulk",
+      "is_free_buddy_page",
+      "split_page"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 37,
+   "group": "E",
+   "group_title": "E. 커널 메모리 할당·부팅 초기화",
+   "src": "MM-01",
+   "dst": "MM-02",
+   "src_title": "물리 메모리 모델과 초기화",
+   "dst_title": "버디 페이지 할당자",
+   "style": "call",
+   "style_ko": "직접 호출",
+   "both": false,
+   "legend": "memblock_free_pages() → __free_pages_core() (부팅 시 버디로 이양)",
+   "evidence": [
+    {
+     "type": "call",
+     "caller": "memblock_free_pages",
+     "file": "mm/mm_init.c",
+     "line": 2423,
+     "lines": [
+      2423
+     ],
+     "caller_def": "mm/mm_init.c:2409",
+     "callee": "__free_pages_core",
+     "callee_def": "mm/page_alloc.c:1603"
+    },
+    {
+     "type": "call",
+     "caller": "mm_core_init",
+     "file": "mm/mm_init.c",
+     "line": 2666,
+     "lines": [
+      2666
+     ],
+     "caller_def": "mm/mm_init.c:2641",
+     "callee": "memblock_free_all",
+     "callee_def": "mm/memblock.c:2494"
+    },
+    {
+     "type": "pair",
+     "from": "MM-01",
+     "to": "MM-02",
+     "pairs": 23,
+     "sites": 24,
+     "top": [
+      "init_pageblock_migratetype",
+      "__free_pages",
+      "__free_pages_core",
+      "adjust_managed_page_count",
+      "__pageblock_pfn_to_page",
+      "build_all_zonelists"
+     ]
+    }
+   ]
+  }
+ ]
+}
