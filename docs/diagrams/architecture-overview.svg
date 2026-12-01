@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2000 1340" width="2000" height="1340" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Linux 7.3.6 mm·fs 전체 아키텍처</title>
+<desc id="arch-desc">기능 단위(장) 상자와 7.3.6 소스에서 확인한 대표 호출·ops 디스패치·비동기 깨우기 경로를 번호 화살표로 표시한 전체 구조도</desc>
+<defs>
+<marker id="ah-A" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#1565c0"/></marker>
+<marker id="ah-B" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#2e7d32"/></marker>
+<marker id="ah-C" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#e65100"/></marker>
+<marker id="ah-D" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#7b4fbf"/></marker>
+<marker id="ah-E" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#616161"/></marker>
+<marker id="ah-S" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#607d8b"/></marker>
+<marker id="ah-G" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#90a4ae"/></marker>
+</defs>
+<style>.unit:hover rect{stroke-width:3px} a{cursor:pointer}</style>
+<rect x="0.0" y="0.0" width="2000.0" height="1340.0" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="1000.0" y="38.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">Linux 7.3.6 메모리 관리(mm) · 파일 시스템(VFS·fs) 전체 아키텍처</text>
+<text x="1000.0" y="64.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="normal" fill="#546e7a" text-anchor="middle" xml:space="preserve">상자 = 기능 단위(이 책의 장)   ·   화살표 = 7.3.6 소스에서 확인한 대표 호출·디스패치 경로   ·   번호 = 아래 목록과 01장 표(근거 파일:줄)</text>
+<rect x="20.0" y="84.0" width="1960.0" height="44.0" rx="8" fill="#eceff1" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="1040.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13.5" font-weight="bold" fill="#37474f" text-anchor="middle" xml:space="preserve">사용자 공간 프로세스</text>
+<text x="128.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">open · close · dup</text>
+<path d="M128.0,128.0 L128.0,184.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="300.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">pipe · epoll · eventfd</text>
+<path d="M300.0,128.0 L300.0,184.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="472.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">flock · fcntl · inotify</text>
+<path d="M472.0,128.0 L472.0,184.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="644.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">read · write · splice</text>
+<path d="M644.0,128.0 L644.0,184.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="816.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">execve</text>
+<path d="M816.0,128.0 L816.0,184.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="1356.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">mmap · munmap · brk · mprotect</text>
+<path d="M1356.0,128.0 L1356.0,184.0" fill="none" stroke="#607d8b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="1608.0" y="111.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">메모리 접근 (load/store)</text>
+<rect x="20.0" y="146.0" width="880.0" height="520.0" rx="12" fill="#f2f6fc" stroke="#a9bfdf" stroke-width="1.4"/>
+<rect x="920.0" y="146.0" width="240.0" height="520.0" rx="12" fill="#fff8e5" stroke="#dfc37d" stroke-width="1.4"/>
+<rect x="1210.0" y="146.0" width="770.0" height="716.0" rx="12" fill="#f1f8ef" stroke="#a8cca1" stroke-width="1.4"/>
+<text x="45.0" y="406.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14" font-weight="bold" fill="#244a80" text-anchor="middle" xml:space="preserve" transform="rotate(-90 45 406)">VFS · 파일 시스템 계층 (제3부)</text>
+<text x="1235.0" y="720.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14" font-weight="bold" fill="#2f6328" text-anchor="middle" xml:space="preserve" transform="rotate(-90 1235 720)">메모리 관리(mm) 계층 (제2부)</text>
+<text x="1040.0" y="172.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14" font-weight="bold" fill="#7a5713" text-anchor="middle" xml:space="preserve">FS ↔ MM 공유 계층</text>
+<rect x="20.0" y="682.0" width="1140.0" height="170.0" rx="10" fill="#eef1f4" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="40.0" y="692.0" width="1100.0" height="30.0" rx="6" fill="#ffffff" stroke="#78909c" stroke-width="1.2"/>
+<text x="590.0" y="712.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="12" font-weight="normal" fill="#37474f" text-anchor="middle" xml:space="preserve">bio <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">제출 경계</tspan>:  submit_bio() → __submit_bio() → blk_mq_submit_bio()</text>
+<rect x="40.0" y="738.0" width="260.0" height="48.0" rx="6" fill="#ffffff" stroke="#90a4ae" stroke-width="1.1"/>
+<text x="170.0" y="757.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="bold" fill="#37474f" text-anchor="middle" xml:space="preserve">I/O 스케줄러</text>
+<text x="170.0" y="775.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="normal" fill="#546e7a" text-anchor="middle" xml:space="preserve">mq-deadline · bfq · kyber</text>
+<rect x="320.0" y="738.0" width="260.0" height="48.0" rx="6" fill="#ffffff" stroke="#90a4ae" stroke-width="1.1"/>
+<text x="450.0" y="757.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="bold" fill="#37474f" text-anchor="middle" xml:space="preserve">하드웨어 큐 디스패치</text>
+<text x="450.0" y="775.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="normal" fill="#546e7a" text-anchor="middle" xml:space="preserve">blk_mq_dispatch_rq_list()</text>
+<path d="M300.0,762.0 L320.0,762.0" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-G)"/>
+<rect x="600.0" y="738.0" width="260.0" height="48.0" rx="6" fill="#ffffff" stroke="#90a4ae" stroke-width="1.1"/>
+<text x="730.0" y="757.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="bold" fill="#37474f" text-anchor="middle" xml:space="preserve">장치 드라이버</text>
+<text x="730.0" y="775.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="normal" fill="#546e7a" text-anchor="middle" xml:space="preserve">NVMe · SCSI · virtio-blk</text>
+<path d="M580.0,762.0 L600.0,762.0" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-G)"/>
+<rect x="880.0" y="738.0" width="260.0" height="48.0" rx="6" fill="#ffffff" stroke="#90a4ae" stroke-width="1.1"/>
+<text x="1010.0" y="757.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="bold" fill="#37474f" text-anchor="middle" xml:space="preserve">I/O 완료</text>
+<text x="1010.0" y="775.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="normal" fill="#546e7a" text-anchor="middle" xml:space="preserve">bio_endio() → -&gt;bi_end_io()</text>
+<path d="M860.0,762.0 L880.0,762.0" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-G)"/>
+<path d="M170.0,722.0 L170.0,738.0" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-G)"/>
+<text x="40.0" y="812.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#455a64" text-anchor="start" xml:space="preserve">블록 계층 (block/)</text>
+<text x="178.4" y="812.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#546e7a" text-anchor="start" xml:space="preserve">— 이 책의 범위 밖. 파일시스템(FS-08)과 스왑(MM-10)이 bio를 넘기는 경계까지만 다룬다.</text>
+<text x="40.0" y="836.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#546e7a" text-anchor="start" xml:space="preserve">완료 콜백 예:  mpage_read_end_io() → folio_end_read()   ·   swap_bio_read_end_io()   ·   쓰기 완료 → folio_end_writeback()</text>
+<rect x="20.0" y="880.0" width="1140.0" height="44.0" rx="8" fill="#e8e8e8" stroke="#9e9e9e" stroke-width="1.2"/>
+<text x="590.0" y="907.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#424242" text-anchor="middle" xml:space="preserve">저장 장치 — NVMe · SATA/SAS · virtio-blk …</text>
+<rect x="1210.0" y="880.0" width="370.0" height="44.0" rx="8" fill="#e8e8e8" stroke="#9e9e9e" stroke-width="1.2"/>
+<text x="1395.0" y="907.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#424242" text-anchor="middle" xml:space="preserve">CPU · MMU · TLB</text>
+<rect x="1600.0" y="880.0" width="380.0" height="44.0" rx="8" fill="#e8e8e8" stroke="#9e9e9e" stroke-width="1.2"/>
+<text x="1790.0" y="907.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#424242" text-anchor="middle" xml:space="preserve">DRAM · NUMA 노드</text>
+<a href="../fs-06-file-fd.md" xlink:href="../fs-06-file-fd.md">
+<g class="unit" data-unit="FS-06"><title>FS-06 파일 객체와 파일 디스크립터</title>
+<rect x="60.0" y="184.0" width="136.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="68.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-06</text>
+<text x="128.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">파일·fd</text>
+<text x="128.0" y="239.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">struct file</text>
+<text x="128.0" y="254.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">fdtable · fget()</text>
+</g>
+</a>
+<a href="../fs-11-event-files.md" xlink:href="../fs-11-event-files.md">
+<g class="unit" data-unit="FS-11"><title>FS-11 파이프·이벤트 파일과 I/O 다중화(poll·epoll·aio)</title>
+<rect x="232.0" y="184.0" width="136.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="240.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-11</text>
+<text x="300.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">파이프·이벤트</text>
+<text x="300.0" y="239.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">pipe · eventfd</text>
+<text x="300.0" y="254.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">poll · epoll · aio</text>
+</g>
+</a>
+<a href="../fs-10-locks-notify.md" xlink:href="../fs-10-locks-notify.md">
+<g class="unit" data-unit="FS-10"><title>FS-10 파일 잠금과 변경 알림(fsnotify)</title>
+<rect x="404.0" y="184.0" width="136.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="412.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-10</text>
+<text x="472.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">잠금·변경 알림</text>
+<text x="472.0" y="239.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">flock · POSIX lock</text>
+<text x="472.0" y="254.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">fsnotify · inotify</text>
+</g>
+</a>
+<a href="../fs-07-file-io-path.md" xlink:href="../fs-07-file-io-path.md">
+<g class="unit" data-unit="FS-07"><title>FS-07 파일 I/O 경로: read/write·Direct I/O·splice</title>
+<rect x="576.0" y="184.0" width="136.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="584.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-07</text>
+<text x="644.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">파일 I/O 경로</text>
+<text x="644.0" y="239.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">kiocb · iov_iter</text>
+<text x="644.0" y="254.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">DIO · splice</text>
+</g>
+</a>
+<a href="../fs-15-exec-binfmt.md" xlink:href="../fs-15-exec-binfmt.md">
+<g class="unit" data-unit="FS-15"><title>FS-15 프로그램 실행(exec)과 바이너리 포맷</title>
+<rect x="748.0" y="184.0" width="136.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="756.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-15</text>
+<text x="816.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">exec·binfmt</text>
+<text x="816.0" y="239.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">bprm_execve()</text>
+<text x="816.0" y="254.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">load_elf_binary()</text>
+</g>
+</a>
+<a href="../fs-03-path-lookup.md" xlink:href="../fs-03-path-lookup.md">
+<g class="unit" data-unit="FS-03"><title>FS-03 경로 탐색(path lookup)</title>
+<rect x="60.0" y="290.0" width="170.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="68.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-03</text>
+<text x="145.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">경로 탐색</text>
+<text x="145.0" y="345.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">link_path_walk()</text>
+<text x="145.0" y="360.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">RCU-walk · path_openat()</text>
+</g>
+</a>
+<a href="../fs-04-dcache.md" xlink:href="../fs-04-dcache.md">
+<g class="unit" data-unit="FS-04"><title>FS-04 디렉터리 엔트리 캐시(dcache)</title>
+<rect x="266.0" y="290.0" width="170.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="274.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-04</text>
+<text x="351.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">dcache</text>
+<text x="351.0" y="345.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">dentry 해시 · LRU</text>
+<text x="351.0" y="360.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">d_alloc_parallel()</text>
+</g>
+</a>
+<a href="../fs-05-inode.md" xlink:href="../fs-05-inode.md">
+<g class="unit" data-unit="FS-05"><title>FS-05 inode 캐시와 파일 속성(attr·stat·xattr·ACL)</title>
+<rect x="472.0" y="290.0" width="148.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="480.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-05</text>
+<text x="546.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">inode 캐시·속성</text>
+<text x="546.0" y="345.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">iget · evict</text>
+<text x="546.0" y="360.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">attr · xattr · ACL</text>
+</g>
+</a>
+<a href="../fs-02-mount.md" xlink:href="../fs-02-mount.md">
+<g class="unit" data-unit="FS-02"><title>FS-02 파일시스템 등록과 마운트</title>
+<rect x="668.0" y="290.0" width="216.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="676.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-02</text>
+<text x="776.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">마운트·슈퍼블록</text>
+<text x="776.0" y="345.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">fs_context · vfs_get_tree()</text>
+<text x="776.0" y="360.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">마운트 트리 · 네임스페이스</text>
+</g>
+</a>
+<a href="../fs-01-vfs-object-model.md" xlink:href="../fs-01-vfs-object-model.md">
+<g class="unit" data-unit="FS-01"><title>FS-01 VFS 객체 모델과 연산 테이블</title>
+<rect x="60.0" y="394.0" width="824.0" height="42.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="70.0" y="421.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-01</text>
+<text x="122.0" y="421.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.5" font-weight="bold" fill="#1f2933" text-anchor="start" xml:space="preserve">VFS 객체 모델 · 연산 테이블</text>
+<text x="358.4" y="421.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">s_op · i_op · f_op · a_op · d_op · fc-&gt;ops  →  <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">파일시스템별 구현으로 디스패치</tspan></text>
+</g>
+</a>
+<a href="../fs-12-pseudo-fs.md" xlink:href="../fs-12-pseudo-fs.md">
+<g class="unit" data-unit="FS-12"><title>FS-12 의사 파일시스템: procfs·sysfs/kernfs·pidfs 등</title>
+<rect x="60.0" y="460.0" width="185.0" height="90.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="68.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-12</text>
+<text x="152.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">의사 파일시스템</text>
+<text x="152.5" y="512.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">procfs · sysfs/kernfs</text>
+<text x="152.5" y="526.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">seq_file · pidfs</text>
+<text x="152.5" y="541.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">debugfs · devpts</text>
+</g>
+</a>
+<a href="../fs-14-stacking-network-security.md" xlink:href="../fs-14-stacking-network-security.md">
+<g class="unit" data-unit="FS-14"><title>FS-14 스택형·네트워크·보안 파일시스템 기능</title>
+<rect x="273.0" y="460.0" width="185.0" height="90.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="281.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-14</text>
+<text x="365.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">스택·네트워크·보안 FS</text>
+<text x="365.5" y="512.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">overlayfs · FUSE</text>
+<text x="365.5" y="526.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">netfs · fscache</text>
+<text x="365.5" y="541.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">fscrypt · fs-verity</text>
+</g>
+</a>
+<g class="unit" data-unit="FS-OTHER"><title>FS-OTHER 기타 디스크·네트워크 FS</title>
+<rect x="486.0" y="460.0" width="185.0" height="90.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="494.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-OTHER</text>
+<text x="578.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13.5" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">기타 디스크·네트워크 FS</text>
+<text x="578.5" y="512.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">xfs · btrfs · f2fs</text>
+<text x="578.5" y="526.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">NFS · SMB · …</text>
+<text x="578.5" y="541.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">(<tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">이 책의 범위 밖</tspan>)</text>
+</g>
+<a href="../fs-13-ext4-jbd2.md" xlink:href="../fs-13-ext4-jbd2.md">
+<g class="unit" data-unit="FS-13"><title>FS-13 디스크 파일시스템 사례 연구: ext4와 jbd2</title>
+<rect x="699.0" y="460.0" width="185.0" height="90.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="707.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-13</text>
+<text x="791.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">ext4 · jbd2</text>
+<text x="791.5" y="512.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">ext4_file_read_iter()</text>
+<text x="791.5" y="526.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">extent · mballoc</text>
+<text x="791.5" y="541.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">kjournald2()</text>
+</g>
+</a>
+<a href="../fs-08-block-mapping.md" xlink:href="../fs-08-block-mapping.md">
+<g class="unit" data-unit="FS-08"><title>FS-08 블록 매핑 계층: buffer_head·mpage·iomap·DAX</title>
+<rect x="60.0" y="576.0" width="824.0" height="80.0" rx="8" fill="#ffffff" stroke="#3d6aa8" stroke-width="1.6"/>
+<text x="68.0" y="591.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#244a80" text-anchor="start" xml:space="preserve">FS-08</text>
+<text x="472.0" y="611.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">블록 매핑 계층</text>
+<text x="472.0" y="631.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">buffer_head · mpage · iomap · DAX  —  <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">파일 오프셋</tspan> ↔ <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">디스크 블록 매핑</tspan>, bio <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">생성</tspan>·<tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">제출</tspan></text>
+</g>
+</a>
+<a href="../mm-08-page-cache.md" xlink:href="../mm-08-page-cache.md">
+<g class="unit" data-unit="MM-08"><title>MM-08 페이지 캐시와 readahead</title>
+<rect x="932.0" y="460.0" width="216.0" height="90.0" rx="8" fill="#ffffff" stroke="#b4842a" stroke-width="1.6"/>
+<text x="940.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#7a5713" text-anchor="start" xml:space="preserve">MM-08</text>
+<text x="1040.0" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">페이지 캐시</text>
+<text x="1040.0" y="512.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">XArray · folio</text>
+<text x="1040.0" y="526.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">filemap_read()</text>
+<text x="1040.0" y="541.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">readahead · filemap_fault()</text>
+</g>
+</a>
+<a href="../fs-09-writeback.md" xlink:href="../fs-09-writeback.md">
+<g class="unit" data-unit="FS-09"><title>FS-09 더티 페이지 추적·라이트백·동기화</title>
+<rect x="932.0" y="576.0" width="216.0" height="80.0" rx="8" fill="#ffffff" stroke="#b4842a" stroke-width="1.6"/>
+<text x="940.0" y="591.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#7a5713" text-anchor="start" xml:space="preserve">FS-09</text>
+<text x="1040.0" y="611.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">더티 추적·라이트백</text>
+<text x="1040.0" y="631.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">balance_dirty_pages()</text>
+<text x="1040.0" y="646.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">flusher: wb_workfn()</text>
+</g>
+</a>
+<a href="../mm-05-address-space-vma.md" xlink:href="../mm-05-address-space-vma.md">
+<g class="unit" data-unit="MM-05"><title>MM-05 프로세스 주소 공간과 VMA</title>
+<rect x="1250.0" y="184.0" width="212.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1258.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-05</text>
+<text x="1356.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">주소 공간·VMA</text>
+<text x="1356.0" y="239.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">mm_struct · maple tree</text>
+<text x="1356.0" y="254.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">per-VMA lock · mmap</text>
+</g>
+</a>
+<a href="../mm-06-page-table-fault.md" xlink:href="../mm-06-page-table-fault.md">
+<g class="unit" data-unit="MM-06"><title>MM-06 페이지 테이블과 페이지 폴트 처리</title>
+<rect x="1502.0" y="184.0" width="212.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1510.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-06</text>
+<text x="1608.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">페이지 테이블·폴트</text>
+<text x="1608.0" y="239.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">handle_mm_fault()</text>
+<text x="1608.0" y="254.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">GUP · mmu_gather · TLB</text>
+</g>
+</a>
+<a href="../mm-11-hugepages.md" xlink:href="../mm-11-hugepages.md">
+<g class="unit" data-unit="MM-11"><title>MM-11 대형 페이지: THP와 HugeTLB</title>
+<rect x="1754.0" y="184.0" width="212.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1762.0" y="199.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-11</text>
+<text x="1860.0" y="219.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">THP · HugeTLB</text>
+<text x="1860.0" y="239.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">THP · mTHP · khugepaged()</text>
+<text x="1860.0" y="254.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">hugetlbfs · HVO</text>
+</g>
+</a>
+<a href="../mm-15-shmem-misc.md" xlink:href="../mm-15-shmem-misc.md">
+<g class="unit" data-unit="MM-15"><title>MM-15 shmem/tmpfs·KSM·userfaultfd 등 부가 기능과 디버깅 도구</title>
+<rect x="1250.0" y="290.0" width="212.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1258.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-15</text>
+<text x="1356.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">shmem·KSM·uffd 등</text>
+<text x="1356.0" y="345.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">shmem/tmpfs · memfd</text>
+<text x="1356.0" y="360.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">KSM · madvise · mlock</text>
+</g>
+</a>
+<a href="../mm-07-rmap.md" xlink:href="../mm-07-rmap.md">
+<g class="unit" data-unit="MM-07"><title>MM-07 역매핑(rmap)</title>
+<rect x="1502.0" y="290.0" width="212.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1510.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-07</text>
+<text x="1608.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">역매핑(rmap)</text>
+<text x="1608.0" y="345.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">anon_vma · i_mmap</text>
+<text x="1608.0" y="360.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">rmap_walk()</text>
+</g>
+</a>
+<a href="../mm-13-numa-tiering.md" xlink:href="../mm-13-numa-tiering.md">
+<g class="unit" data-unit="MM-13"><title>MM-13 NUMA 메모리 정책·메모리 티어링·DAMON</title>
+<rect x="1754.0" y="290.0" width="212.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1762.0" y="305.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-13</text>
+<text x="1860.0" y="325.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">NUMA·티어링·DAMON</text>
+<text x="1860.0" y="345.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">mempolicy · NUMA 밸런싱</text>
+<text x="1860.0" y="360.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">메모리 티어 · DAMON</text>
+</g>
+</a>
+<a href="../mm-10-swap.md" xlink:href="../mm-10-swap.md">
+<g class="unit" data-unit="MM-10"><title>MM-10 스왑과 압축 스왑(zswap)</title>
+<rect x="1250.0" y="460.0" width="149.0" height="90.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1258.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-10</text>
+<text x="1324.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">스왑·zswap</text>
+<text x="1324.5" y="512.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">swap cache</text>
+<text x="1324.5" y="526.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">cluster · swap table</text>
+<text x="1324.5" y="541.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">zswap · zsmalloc</text>
+</g>
+</a>
+<a href="../mm-09-reclaim.md" xlink:href="../mm-09-reclaim.md">
+<g class="unit" data-unit="MM-09"><title>MM-09 페이지 회수(reclaim)와 LRU</title>
+<rect x="1439.0" y="460.0" width="149.0" height="90.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1447.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-09</text>
+<text x="1513.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">회수·LRU</text>
+<text x="1513.5" y="512.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">LRU · MGLRU</text>
+<text x="1513.5" y="526.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">kswapd()</text>
+<text x="1513.5" y="541.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">shrinker · workingset</text>
+</g>
+</a>
+<a href="../mm-14-memcg-oom.md" xlink:href="../mm-14-memcg-oom.md">
+<g class="unit" data-unit="MM-14"><title>MM-14 메모리 cgroup과 OOM 킬러</title>
+<rect x="1628.0" y="460.0" width="149.0" height="90.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1636.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-14</text>
+<text x="1702.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">memcg·OOM</text>
+<text x="1702.5" y="512.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">page_counter</text>
+<text x="1702.5" y="526.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">charge · protection</text>
+<text x="1702.5" y="541.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">oom_reaper()</text>
+</g>
+</a>
+<a href="../mm-12-compaction-migration.md" xlink:href="../mm-12-compaction-migration.md">
+<g class="unit" data-unit="MM-12"><title>MM-12 컴팩션·마이그레이션·핫플러그·메모리 오류 처리</title>
+<rect x="1817.0" y="460.0" width="149.0" height="90.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1825.0" y="475.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-12</text>
+<text x="1891.5" y="493.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">컴팩션·마이그레이션</text>
+<text x="1891.5" y="512.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">kcompactd()</text>
+<text x="1891.5" y="526.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">migrate_pages()</text>
+<text x="1891.5" y="541.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">hotplug · HWPoison</text>
+</g>
+</a>
+<a href="../mm-03-slab-allocator.md" xlink:href="../mm-03-slab-allocator.md">
+<g class="unit" data-unit="MM-03"><title>MM-03 슬랩 할당자(SLUB)와 kmalloc</title>
+<rect x="1250.0" y="576.0" width="149.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1258.0" y="591.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-03</text>
+<text x="1324.5" y="611.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">SLUB·kmalloc</text>
+<text x="1324.5" y="631.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">kmem_cache · sheaves</text>
+<text x="1324.5" y="646.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">(<tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">커널 전 영역이 사용</tspan>)</text>
+</g>
+</a>
+<a href="../mm-04-vmalloc-percpu.md" xlink:href="../mm-04-vmalloc-percpu.md">
+<g class="unit" data-unit="MM-04"><title>MM-04 vmalloc·percpu와 기타 커널 메모리 할당자</title>
+<rect x="1439.0" y="576.0" width="149.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1447.0" y="591.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-04</text>
+<text x="1513.5" y="611.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">vmalloc·percpu</text>
+<text x="1513.5" y="631.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">vmap_area · percpu</text>
+<text x="1513.5" y="646.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">mempool · execmem</text>
+</g>
+</a>
+<a href="../mm-02-page-allocator.md" xlink:href="../mm-02-page-allocator.md">
+<g class="unit" data-unit="MM-02"><title>MM-02 버디 페이지 할당자</title>
+<rect x="1250.0" y="682.0" width="716.0" height="80.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1258.0" y="697.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-02</text>
+<text x="1608.0" y="717.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">버디 페이지 할당자</text>
+<text x="1608.0" y="737.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">free_area · pcp · <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">워터마크</tspan> · migratetype · GFP</text>
+<text x="1608.0" y="752.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">__alloc_pages_slowpath(): <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">컴팩션</tspan> → <tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">직접 회수</tspan> → OOM</text>
+</g>
+</a>
+<a href="../mm-01-physical-memory.md" xlink:href="../mm-01-physical-memory.md">
+<g class="unit" data-unit="MM-01"><title>MM-01 물리 메모리 모델과 초기화</title>
+<rect x="1250.0" y="788.0" width="716.0" height="64.0" rx="8" fill="#ffffff" stroke="#4c8743" stroke-width="1.6"/>
+<text x="1258.0" y="803.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2f6328" text-anchor="start" xml:space="preserve">MM-01</text>
+<text x="1608.0" y="819.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="14.0" font-weight="bold" fill="#1f2933" text-anchor="middle" xml:space="preserve">물리 메모리 모델·초기화</text>
+<text x="1608.0" y="839.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.0" font-weight="normal" fill="#455a64" text-anchor="middle" xml:space="preserve">pglist_data · zone · struct page / folio · memblock · sparsemem/vmemmap</text>
+</g>
+</a>
+<path d="M152.0,436.0 L152.0,460.0" fill="none" stroke="#90a4ae" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3" marker-end="url(#ah-G)"/>
+<path d="M365.0,436.0 L365.0,460.0" fill="none" stroke="#90a4ae" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3" marker-end="url(#ah-G)"/>
+<path d="M578.0,436.0 L578.0,460.0" fill="none" stroke="#90a4ae" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3" marker-end="url(#ah-G)"/>
+<path d="M791.0,436.0 L791.0,460.0" fill="none" stroke="#90a4ae" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 3" marker-end="url(#ah-G)"/>
+<path d="M578.0,550.0 L578.0,576.0" fill="none" stroke="#1565c0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<path d="M644.0,264.0 L644.0,394.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M644.0,264.0 L644.0,394.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-A)"/>
+<path d="M884.0,485.0 L932.0,485.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M884.0,485.0 L932.0,485.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<path d="M932.0,525.0 L884.0,525.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M932.0,525.0 L884.0,525.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-A)"/>
+<path d="M760.0,550.0 L760.0,576.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M760.0,550.0 L760.0,576.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<path d="M148.0,656.0 L148.0,692.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M148.0,656.0 L148.0,692.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<path d="M1040.0,550.0 L1040.0,576.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1040.0,550.0 L1040.0,576.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<path d="M950.0,576.0 L950.0,563.0 L860.0,563.0 L860.0,550.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M950.0,576.0 L950.0,563.0 L860.0,563.0 L860.0,550.0" fill="none" stroke="#1565c0" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-A)"/>
+<path d="M1608.0,128.0 L1608.0,184.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1608.0,128.0 L1608.0,184.0" fill="none" stroke="#2e7d32" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<path d="M1502.0,224.0 L1462.0,224.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1502.0,224.0 L1462.0,224.0" fill="none" stroke="#2e7d32" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<path d="M1515.0,264.0 L1515.0,277.0 L1100.0,277.0 L1100.0,460.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1515.0,264.0 L1515.0,277.0 L1100.0,277.0 L1100.0,460.0" fill="none" stroke="#2e7d32" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-B)"/>
+<path d="M1608.0,264.0 L1608.0,290.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1608.0,264.0 L1608.0,290.0" fill="none" stroke="#2e7d32" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<path d="M1714.0,224.0 L1754.0,224.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1714.0,224.0 L1754.0,224.0" fill="none" stroke="#2e7d32" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<path d="M1426.0,682.0 L1426.0,566.0 L1468.0,566.0 L1468.0,550.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1426.0,682.0 L1426.0,566.0 L1468.0,566.0 L1468.0,550.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#ah-C)"/>
+<path d="M1412.0,682.0 L1412.0,560.0 L1452.0,560.0 L1452.0,550.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1412.0,682.0 L1412.0,560.0 L1452.0,560.0 L1452.0,550.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1540.0,460.0 L1540.0,370.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1540.0,460.0 L1540.0,370.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1439.0,505.0 L1399.0,505.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1439.0,505.0 L1399.0,505.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1468.0,460.0 L1468.0,440.0 L1130.0,440.0 L1130.0,460.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1468.0,460.0 L1468.0,440.0 L1130.0,440.0 L1130.0,460.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1446.0,460.0 L1446.0,450.0 L1176.0,450.0 L1176.0,616.0 L1148.0,616.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1446.0,460.0 L1446.0,450.0 L1176.0,450.0 L1176.0,616.0 L1148.0,616.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#ah-C)"/>
+<path d="M1490.0,460.0 L1490.0,382.0 L910.0,382.0 L910.0,330.0 L884.0,330.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1490.0,460.0 L1490.0,382.0 L910.0,382.0 L910.0,330.0 L884.0,330.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-C)"/>
+<path d="M1628.0,505.0 L1588.0,505.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1628.0,505.0 L1588.0,505.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)" marker-start="url(#ah-C)"/>
+<path d="M1700.0,682.0 L1700.0,550.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1700.0,682.0 L1700.0,550.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1890.0,682.0 L1890.0,550.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1890.0,682.0 L1890.0,550.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1840.0,460.0 L1840.0,405.0 L1690.0,405.0 L1690.0,370.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1840.0,460.0 L1840.0,405.0 L1690.0,405.0 L1690.0,370.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1250.0,530.0 L1196.0,530.0 L1196.0,707.0 L1140.0,707.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1250.0,530.0 L1196.0,530.0 L1196.0,707.0 L1140.0,707.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M1920.0,370.0 L1920.0,460.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1920.0,370.0 L1920.0,460.0" fill="none" stroke="#e65100" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<path d="M128.0,264.0 L128.0,290.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M128.0,264.0 L128.0,290.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M230.0,330.0 L266.0,330.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M230.0,330.0 L266.0,330.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M436.0,330.0 L472.0,330.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M436.0,330.0 L472.0,330.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M145.0,370.0 L145.0,394.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M145.0,370.0 L145.0,394.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-D)"/>
+<path d="M776.0,370.0 L776.0,394.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M776.0,370.0 L776.0,394.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-D)"/>
+<path d="M884.0,224.0 L1250.0,224.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M884.0,224.0 L1250.0,224.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M748.0,224.0 L712.0,224.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M748.0,224.0 L712.0,224.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M232.0,224.0 L196.0,224.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M232.0,224.0 L196.0,224.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M576.0,224.0 L540.0,224.0" fill="none" stroke="#ffffff" stroke-width="6.3" stroke-linejoin="round" opacity="0.95"/>
+<path d="M576.0,224.0 L540.0,224.0" fill="none" stroke="#7b4fbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<path d="M1325.0,656.0 L1325.0,682.0" fill="none" stroke="#ffffff" stroke-width="5.9" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1325.0,656.0 L1325.0,682.0" fill="none" stroke="#616161" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-E)"/>
+<path d="M1513.0,656.0 L1513.0,682.0" fill="none" stroke="#ffffff" stroke-width="5.9" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1513.0,656.0 L1513.0,682.0" fill="none" stroke="#616161" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-E)"/>
+<path d="M1608.0,788.0 L1608.0,762.0" fill="none" stroke="#ffffff" stroke-width="5.9" stroke-linejoin="round" opacity="0.95"/>
+<path d="M1608.0,788.0 L1608.0,762.0" fill="none" stroke="#616161" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-E)"/>
+<text x="652.0" y="281.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#1565c0" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">f_op-&gt;read_iter() / -&gt;write_iter()</text>
+<text x="162.0" y="673.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#1565c0" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">submit_bio()</text>
+<text x="1622.0" y="160.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2e7d32" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">exc_page_fault()</text>
+<text x="1092.0" y="322.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2e7d32" text-anchor="end" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">vm_ops-&gt;fault()</text>
+<text x="1092.0" y="336.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#2e7d32" text-anchor="end" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">-&gt;map_pages()</text>
+<text x="1092.0" y="404.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#e65100" text-anchor="end" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">shrinker -&gt;scan_objects()</text>
+<text x="1092.0" y="418.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#e65100" text-anchor="end" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">= super_cache_scan()</text>
+<text x="1710.0" y="604.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#e65100" text-anchor="start" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">out_of_memory()</text>
+<text x="1880.0" y="644.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#e65100" text-anchor="end" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">try_to_compact_pages()</text>
+<text x="1040.0" y="215.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11" font-weight="bold" fill="#7b4fbf" text-anchor="middle" xml:space="preserve" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">create_init_stack_vma()</text>
+<g class="badge"><circle cx="644" cy="330" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="644.0" y="333.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">1</text></g>
+<g class="badge"><circle cx="908" cy="485" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="908.0" y="488.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">2</text></g>
+<g class="badge"><circle cx="908" cy="525" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="908.0" y="528.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">3</text></g>
+<g class="badge"><circle cx="760" cy="563" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="760.0" y="566.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">4</text></g>
+<g class="badge"><circle cx="148" cy="669" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="148.0" y="672.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">5</text></g>
+<g class="badge"><circle cx="1040" cy="563" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="1040.0" y="566.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">6</text></g>
+<g class="badge"><circle cx="905" cy="563" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="905.0" y="566.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">7</text></g>
+<g class="badge"><circle cx="1608" cy="156" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="1608.0" y="159.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">8</text></g>
+<g class="badge"><circle cx="1482" cy="224" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="1482.0" y="227.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">9</text></g>
+<g class="badge"><circle cx="1185" cy="277" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="1185.0" y="280.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">10</text></g>
+<g class="badge"><circle cx="1608" cy="277" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="1608.0" y="280.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">11</text></g>
+<g class="badge"><circle cx="1734" cy="224" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="1734.0" y="227.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="badge"><circle cx="1426" cy="640" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1426.0" y="643.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">13</text></g>
+<g class="badge"><circle cx="1412" cy="606" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1412.0" y="609.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">14</text></g>
+<g class="badge"><circle cx="1540" cy="420" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1540.0" y="423.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">15</text></g>
+<g class="badge"><circle cx="1419" cy="505" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1419.0" y="508.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">16</text></g>
+<g class="badge"><circle cx="1300" cy="440" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1300.0" y="443.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">17</text></g>
+<g class="badge"><circle cx="1176" cy="560" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1176.0" y="563.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">18</text></g>
+<g class="badge"><circle cx="1000" cy="382" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1000.0" y="385.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">19</text></g>
+<g class="badge"><circle cx="1608" cy="505" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1608.0" y="508.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">20</text></g>
+<g class="badge"><circle cx="1700" cy="616" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1700.0" y="619.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">21</text></g>
+<g class="badge"><circle cx="1890" cy="616" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1890.0" y="619.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">22</text></g>
+<g class="badge"><circle cx="1765" cy="405" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1765.0" y="408.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">23</text></g>
+<g class="badge"><circle cx="1196" cy="640" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1196.0" y="643.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">24</text></g>
+<g class="badge"><circle cx="1920" cy="415" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="1920.0" y="418.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">25</text></g>
+<g class="badge"><circle cx="128" cy="277" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="128.0" y="280.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">26</text></g>
+<g class="badge"><circle cx="248" cy="330" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="248.0" y="333.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">27</text></g>
+<g class="badge"><circle cx="454" cy="330" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="454.0" y="333.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">28</text></g>
+<g class="badge"><circle cx="145" cy="382" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="145.0" y="385.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">29</text></g>
+<g class="badge"><circle cx="776" cy="382" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="776.0" y="385.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">30</text></g>
+<g class="badge"><circle cx="1185" cy="224" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1185.0" y="227.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">31</text></g>
+<g class="badge"><circle cx="730" cy="224" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="730.0" y="227.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">32</text></g>
+<g class="badge"><circle cx="214" cy="224" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="214.0" y="227.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">33</text></g>
+<g class="badge"><circle cx="558" cy="224" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="558.0" y="227.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">34</text></g>
+<g class="badge"><circle cx="1325" cy="669" r="10.5" fill="#616161" stroke="#ffffff" stroke-width="2"/><text x="1325.0" y="672.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">35</text></g>
+<g class="badge"><circle cx="1513" cy="669" r="10.5" fill="#616161" stroke="#ffffff" stroke-width="2"/><text x="1513.0" y="672.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">36</text></g>
+<g class="badge"><circle cx="1608" cy="775" r="10.5" fill="#616161" stroke="#ffffff" stroke-width="2"/><text x="1608.0" y="778.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">37</text></g>
+<line x1="20" y1="938" x2="1980" y2="938" stroke="#cfd8dc" stroke-width="1"/>
+<text x="30.0" y="958.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">선 모양</text>
+<path d="M100.0,954.0 L138.0,954.0" fill="none" stroke="#455a64" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-S)"/>
+<text x="146.0" y="958.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">직접 함수 호출</text>
+<path d="M263.5,954.0 L301.5,954.0" fill="none" stroke="#455a64" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-S)"/>
+<text x="309.5" y="958.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">연산 테이블(ops) 함수 포인터 디스패치</text>
+<path d="M566.5,954.0 L604.5,954.0" fill="none" stroke="#455a64" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#ah-S)"/>
+<text x="612.5" y="958.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">비동기 깨우기(kthread·workqueue)</text>
+<text x="30.0" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">경로 그룹</text>
+<rect x="100" y="973" width="26" height="9" rx="2" fill="#1565c0"/>
+<text x="132.0" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">A. 파일 데이터 경로 (읽기·쓰기·라이트백)</text>
+<rect x="398.31999999999994" y="973" width="26" height="9" rx="2" fill="#2e7d32"/>
+<text x="430.3" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">B. 페이지 폴트</text>
+<rect x="543.04" y="973" width="26" height="9" rx="2" fill="#e65100"/>
+<text x="575.0" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">C. 메모리 압박: 회수·스왑·컴팩션·OOM</text>
+<rect x="817.5999999999999" y="973" width="26" height="9" rx="2" fill="#7b4fbf"/>
+<text x="849.6" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">D. 이름 공간·열기·exec</text>
+<rect x="1010.0799999999999" y="973" width="26" height="9" rx="2" fill="#616161"/>
+<text x="1042.1" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#37474f" text-anchor="start" xml:space="preserve">E. 커널 메모리 할당·부팅 초기화</text>
+<text x="1970.0" y="958.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#546e7a" text-anchor="end" xml:space="preserve">상자를 누르면 해당 장으로 이동(HTML판) · 회색 파선 상자/띠 = 이 책의 범위 밖 · 가는 회색 파선 = 연산 테이블 구현체</text>
+<text x="1970.0" y="984.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="normal" fill="#546e7a" text-anchor="end" xml:space="preserve">각 화살표의 근거(호출 위치 파일:줄, ops 구현 위치, 단위 간 호출 쌍 수)는 01장 표와 architecture-edges.json에 기록</text>
+<line x1="20" y1="1000" x2="1980" y2="1000" stroke="#cfd8dc" stroke-width="1"/>
+<text x="30.0" y="1024.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#1565c0" text-anchor="start" xml:space="preserve">A. 파일 데이터 경로 (읽기·쓰기·라이트백)</text>
+<g class="badge"><circle cx="41" cy="1041.0" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1044.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">1</text></g>
+<path d="M57.0,1041.0 L85.0,1041.0" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1045.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-07 → FS-01</text>
+<text x="188.8" y="1045.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">f_op-&gt;read_iter() / -&gt;write_iter() 디스패치 (read(2)·write(2))</text>
+<g class="badge"><circle cx="41" cy="1062.5" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1066.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">2</text></g>
+<path d="M57.0,1062.5 L85.0,1062.5" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1067.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-13 → MM-08</text>
+<text x="188.8" y="1067.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">generic_file_read_iter() → filemap_read() / generic_perform_write()</text>
+<g class="badge"><circle cx="41" cy="1084.0" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1087.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">3</text></g>
+<path d="M57.0,1084.0 L85.0,1084.0" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1088.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-08 → FS-13</text>
+<text x="188.8" y="1088.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">a_ops-&gt;readahead() / -&gt;read_folio() / -&gt;write_begin() 디스패치</text>
+<g class="badge"><circle cx="41" cy="1105.5" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1109.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">4</text></g>
+<path d="M57.0,1105.5 L85.0,1105.5" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1110.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-13 → FS-08</text>
+<text x="188.8" y="1110.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">ext4 → buffer_head · mpage · iomap (블록 매핑·bio 생성)</text>
+<g class="badge"><circle cx="41" cy="1127.0" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1130.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">5</text></g>
+<path d="M57.0,1127.0 L85.0,1127.0" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1131.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-08 → BLOCK</text>
+<text x="188.8" y="1131.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">submit_bio() → blk_mq_submit_bio() (블록 계층으로 bio 제출)</text>
+<g class="badge"><circle cx="41" cy="1148.5" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1152.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">6</text></g>
+<path d="M57.0,1148.5 L85.0,1148.5" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1153.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-08 → FS-09</text>
+<text x="188.8" y="1153.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">balance_dirty_pages_ratelimited() (쓰기 시 더티 스로틀링)</text>
+<g class="badge"><circle cx="41" cy="1170.0" r="10.5" fill="#1565c0" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1173.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">7</text></g>
+<path d="M57.0,1170.0 L85.0,1170.0" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-A)"/>
+<text x="92.0" y="1174.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-09 → FS-13</text>
+<text x="188.8" y="1174.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">wb_workfn() … do_writepages() → a_ops-&gt;writepages()</text>
+<text x="30.0" y="1200.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="start" xml:space="preserve">B. 페이지 폴트</text>
+<g class="badge"><circle cx="41" cy="1217.0" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1220.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">8</text></g>
+<path d="M57.0,1217.0 L85.0,1217.0" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<text x="92.0" y="1221.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve"><tspan font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">사용자</tspan> → MM-06</text>
+<text x="191.0" y="1221.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">#PF: exc_page_fault() → do_user_addr_fault() → handle_mm_fault()</text>
+<g class="badge"><circle cx="41" cy="1238.5" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1242.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">9</text></g>
+<path d="M57.0,1238.5 L85.0,1238.5" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<text x="92.0" y="1243.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-06 → MM-05</text>
+<text x="188.8" y="1243.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">lock_vma_under_rcu() (per-VMA 락, 실패 시 mmap_lock)</text>
+<g class="badge"><circle cx="41" cy="1260.0" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1263.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">10</text></g>
+<path d="M57.0,1260.0 L85.0,1260.0" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-B)"/>
+<text x="92.0" y="1264.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-06 → MM-08</text>
+<text x="188.8" y="1264.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">vm_ops-&gt;fault() = filemap_fault(), -&gt;map_pages() (fault-around)</text>
+<g class="badge"><circle cx="41" cy="1281.5" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1285.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">11</text></g>
+<path d="M57.0,1281.5 L85.0,1281.5" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<text x="92.0" y="1286.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-06 → MM-07</text>
+<text x="188.8" y="1286.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">folio_add_new_anon_rmap() (새 익명 folio의 역매핑 등록)</text>
+<g class="badge"><circle cx="41" cy="1303.0" r="10.5" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="41.0" y="1306.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">12</text></g>
+<path d="M57.0,1303.0 L85.0,1303.0" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-B)"/>
+<text x="92.0" y="1307.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-06 → MM-11</text>
+<text x="188.8" y="1307.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">do_huge_pmd_anonymous_page() / hugetlb_fault()</text>
+<text x="690.0" y="1024.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#e65100" text-anchor="start" xml:space="preserve">C. 메모리 압박: 회수·스왑·컴팩션·OOM</text>
+<g class="badge"><circle cx="701" cy="1041.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1044.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">13</text></g>
+<path d="M717.0,1041.0 L745.0,1041.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1045.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-02 → MM-09</text>
+<text x="848.8" y="1045.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">wakeup_kswapd() (워터마크 미달 → kswapd() 깨움)</text>
+<g class="badge"><circle cx="701" cy="1062.5" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1066.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">14</text></g>
+<path d="M717.0,1062.5 L745.0,1062.5" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1067.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-02 → MM-09</text>
+<text x="848.8" y="1067.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">try_to_free_pages() (할당 슬로우패스의 직접 회수)</text>
+<g class="badge"><circle cx="701" cy="1084.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1087.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">15</text></g>
+<path d="M717.0,1084.0 L745.0,1084.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1088.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-09 → MM-07</text>
+<text x="848.8" y="1088.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">folio_referenced() / try_to_unmap()</text>
+<g class="badge"><circle cx="701" cy="1105.5" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1109.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">16</text></g>
+<path d="M717.0,1105.5 L745.0,1105.5" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1110.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-09 → MM-10</text>
+<text x="848.8" y="1110.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">folio_alloc_swap() / swap_writeout() (익명 folio 스왑 아웃)</text>
+<g class="badge"><circle cx="701" cy="1127.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1130.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">17</text></g>
+<path d="M717.0,1127.0 L745.0,1127.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1131.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-09 → MM-08</text>
+<text x="848.8" y="1131.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">__filemap_remove_folio() (클린 파일 folio를 캐시에서 제거)</text>
+<g class="badge"><circle cx="701" cy="1148.5" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1152.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">18</text></g>
+<path d="M717.0,1148.5 L745.0,1148.5" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1153.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-09 → FS-09</text>
+<text x="848.8" y="1153.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">wakeup_flusher_threads() (더티 folio 적체 시 flusher 깨움)</text>
+<g class="badge"><circle cx="701" cy="1170.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1173.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">19</text></g>
+<path d="M717.0,1170.0 L745.0,1170.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1174.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-09 → FS-02</text>
+<text x="848.8" y="1174.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">shrinker -&gt;scan_objects() = super_cache_scan() → dcache·icache 축소</text>
+<g class="badge"><circle cx="701" cy="1191.5" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1195.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">20</text></g>
+<path d="M717.0,1191.5 L745.0,1191.5" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)" marker-start="url(#ah-C)"/>
+<text x="752.0" y="1196.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-14 ↔ MM-09</text>
+<text x="848.8" y="1196.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">try_to_free_mem_cgroup_pages() ↔ mem_cgroup_iter() (memcg 회수)</text>
+<g class="badge"><circle cx="701" cy="1213.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1216.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">21</text></g>
+<path d="M717.0,1213.0 L745.0,1213.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1217.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-02 → MM-14</text>
+<text x="848.8" y="1217.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">out_of_memory() (OOM 킬러 → oom_reaper())</text>
+<g class="badge"><circle cx="701" cy="1234.5" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1238.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">22</text></g>
+<path d="M717.0,1234.5 L745.0,1234.5" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1239.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-02 → MM-12</text>
+<text x="848.8" y="1239.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">try_to_compact_pages() (직접 컴팩션; 백그라운드는 kcompactd())</text>
+<g class="badge"><circle cx="701" cy="1256.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1259.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">23</text></g>
+<path d="M717.0,1256.0 L745.0,1256.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1260.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-12 → MM-07</text>
+<text x="848.8" y="1260.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">try_to_migrate() (마이그레이션 전 매핑 해제)</text>
+<g class="badge"><circle cx="701" cy="1277.5" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1281.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">24</text></g>
+<path d="M717.0,1277.5 L745.0,1277.5" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1282.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-10 → BLOCK</text>
+<text x="848.8" y="1282.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">swap_bdev_submit_write() → submit_bio() (스왑 I/O)</text>
+<g class="badge"><circle cx="701" cy="1299.0" r="10.5" fill="#e65100" stroke="#ffffff" stroke-width="2"/><text x="701.0" y="1302.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">25</text></g>
+<path d="M717.0,1299.0 L745.0,1299.0" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-C)"/>
+<text x="752.0" y="1303.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-13 → MM-12</text>
+<text x="848.8" y="1303.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">migrate_pages() (mbind(2)·NUMA 정책·티어 이동)</text>
+<text x="1350.0" y="1024.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#7b4fbf" text-anchor="start" xml:space="preserve">D. 이름 공간·열기·exec</text>
+<g class="badge"><circle cx="1361" cy="1041.0" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1044.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">26</text></g>
+<path d="M1377.0,1041.0 L1405.0,1041.0" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1045.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-06 → FS-03</text>
+<text x="1508.8" y="1045.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">open(2): do_sys_openat2() → do_file_open() → path_openat()</text>
+<g class="badge"><circle cx="1361" cy="1062.5" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1066.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">27</text></g>
+<path d="M1377.0,1062.5 L1405.0,1062.5" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1067.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-03 → FS-04</text>
+<text x="1508.8" y="1067.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">__d_lookup_rcu() / d_alloc_parallel()</text>
+<g class="badge"><circle cx="1361" cy="1084.0" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1087.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">28</text></g>
+<path d="M1377.0,1084.0 L1405.0,1084.0" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1088.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-04 → FS-05</text>
+<text x="1508.8" y="1088.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">iput() (dentry가 inode 참조를 반납)</text>
+<g class="badge"><circle cx="1361" cy="1105.5" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1109.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">29</text></g>
+<path d="M1377.0,1105.5 L1405.0,1105.5" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1110.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-03 → FS-01</text>
+<text x="1508.8" y="1110.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">i_op-&gt;lookup() / -&gt;atomic_open() / -&gt;create() 디스패치</text>
+<g class="badge"><circle cx="1361" cy="1127.0" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1130.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">30</text></g>
+<path d="M1377.0,1127.0 L1405.0,1127.0" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="8 5" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1131.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-02 → FS-01</text>
+<text x="1508.8" y="1131.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">-&gt;get_tree() 디스패치 (마운트: vfs_get_tree())</text>
+<g class="badge"><circle cx="1361" cy="1148.5" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1152.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">31</text></g>
+<path d="M1377.0,1148.5 L1405.0,1148.5" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1153.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-15 → MM-05</text>
+<text x="1508.8" y="1153.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">create_init_stack_vma() (execve(2): 새 mm의 스택 VMA)</text>
+<g class="badge"><circle cx="1361" cy="1170.0" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1173.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">32</text></g>
+<path d="M1377.0,1170.0 L1405.0,1170.0" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1174.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-15 → FS-07</text>
+<text x="1508.8" y="1174.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">kernel_read() (실행 파일 헤더 읽기)</text>
+<g class="badge"><circle cx="1361" cy="1191.5" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1195.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">33</text></g>
+<path d="M1377.0,1191.5 L1405.0,1191.5" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1196.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-11 → FS-06</text>
+<text x="1508.8" y="1196.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">fd_install() (pipe2(2) 등이 새 fd 설치)</text>
+<g class="badge"><circle cx="1361" cy="1213.0" r="10.5" fill="#7b4fbf" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1216.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">34</text></g>
+<path d="M1377.0,1213.0 L1405.0,1213.0" fill="none" stroke="#7b4fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-D)"/>
+<text x="1412.0" y="1217.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">FS-07 → FS-10</text>
+<text x="1508.8" y="1217.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">fsnotify_access() (읽기 이벤트 알림)</text>
+<text x="1350.0" y="1243.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="bold" fill="#616161" text-anchor="start" xml:space="preserve">E. 커널 메모리 할당·부팅 초기화</text>
+<g class="badge"><circle cx="1361" cy="1260.0" r="10.5" fill="#616161" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1263.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">35</text></g>
+<path d="M1377.0,1260.0 L1405.0,1260.0" fill="none" stroke="#616161" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-E)"/>
+<text x="1412.0" y="1264.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-03 → MM-02</text>
+<text x="1508.8" y="1264.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">__alloc_frozen_pages_noprof() / free_frozen_pages() (슬랩·대형 kmalloc 페이지)</text>
+<g class="badge"><circle cx="1361" cy="1281.5" r="10.5" fill="#616161" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1285.4" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">36</text></g>
+<path d="M1377.0,1281.5 L1405.0,1281.5" fill="none" stroke="#616161" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-E)"/>
+<text x="1412.0" y="1286.0" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-04 → MM-02</text>
+<text x="1508.8" y="1286.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">alloc_pages_node_noprof() (vmalloc 영역의 실제 페이지)</text>
+<g class="badge"><circle cx="1361" cy="1303.0" r="10.5" fill="#616161" stroke="#ffffff" stroke-width="2"/><text x="1361.0" y="1306.9" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle" xml:space="preserve">37</text></g>
+<path d="M1377.0,1303.0 L1405.0,1303.0" fill="none" stroke="#616161" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah-E)"/>
+<text x="1412.0" y="1307.5" font-family="Consolas,'D2Coding','Noto Sans Mono','Courier New',monospace" font-size="11.5" font-weight="bold" fill="#37474f" text-anchor="start" xml:space="preserve">MM-01 → MM-02</text>
+<text x="1508.8" y="1307.5" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="normal" fill="#263238" text-anchor="start" xml:space="preserve">memblock_free_pages() → __free_pages_core() (부팅 시 버디로 이양)</text>
+<text x="1970.0" y="1330.0" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="normal" fill="#90a4ae" text-anchor="end" xml:space="preserve">근거: linux-7.3.6 (kernel.org, GPG 서명 검증) · 호출/ops 색인 .index/ksym.db · 생성: scripts/make_arch_svg.py</text>
+</svg>
