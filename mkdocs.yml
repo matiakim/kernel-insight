@@ -1,0 +1,35 @@
+site_name: Kernel Insights
+site_description: Linux Kernel Internals and System Engineering
+site_author: Haesung Kim
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Memory Management:
+      - Overview: memory-management/index.md
+      - Page Allocator: memory-management/page-allocator.md
+      - Reclaim: memory-management/reclaim.md
+  - Storage:
+      - Overview: storage/index.md
+  - Boot:
+      - Overview: boot/index.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - toc:
+      permalink: true
